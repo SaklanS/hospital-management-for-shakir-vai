@@ -1,0 +1,28 @@
+# Disable directory listing
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Set directory index to public/index.php
+DirectoryIndex public/index.php
+
+# Enable mod_rewrite for clean URLs
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /hospital/
+    
+    # Protect sensitive directories
+    RewriteRule ^(config|src|sql|logs|tests)/ - [F,L]
+    
+    # Redirect all requests to public/index.php (except real files and directories)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php?page=$1 [QSA,L]
+</IfModule>
+
+# Set proper MIME types
+<IfModule mod_mime.c>
+    AddType application/javascript js
+    AddType application/json json
+    AddType text/css css
+</IfModule>

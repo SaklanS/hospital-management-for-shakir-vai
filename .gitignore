@@ -1,0 +1,52 @@
+# Environment & Configuration
+config/config.php
+.env
+.env.local
+.env.*.local
+
+# Database
+*.sql~
+database_backup/
+
+# PHP
+vendor/
+composer.lock
+.php_cs.cache
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.directory
+
+# Logs
+*.log
+logs/
+tmp/
+
+# Session files
+sessions/
+
+# Temporary files
+tmp/
+cache/
+*.tmp
+
+# Build artifacts
+dist/
+build/
+
+# Testing
+.phpunit.result.cache
+coverage/
+
+# Node dependencies (if using frontend tools)
+node_modules/
+npm-debug.log
+yarn-error.log
